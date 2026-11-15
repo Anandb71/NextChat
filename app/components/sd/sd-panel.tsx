@@ -18,12 +18,12 @@ export const params = [
     name: Locale.SdPanel.ModelVersion,
     value: "model",
     type: "select",
-    default: "sd3-medium",
+    default: "sd3.5-medium",
     support: ["sd3"],
     options: [
-      { name: "SD3 Medium", value: "sd3-medium" },
-      { name: "SD3 Large", value: "sd3-large" },
-      { name: "SD3 Large Turbo", value: "sd3-large-turbo" },
+      { name: "SD3.5 Medium", value: "sd3.5-medium" },
+      { name: "SD3.5 Large", value: "sd3.5-large" },
+      { name: "SD3.5 Large Turbo", value: "sd3.5-large-turbo" },
     ],
   },
   {
@@ -117,12 +117,12 @@ export const models = [
     params: (data: any) => sdCommonParams("core", data),
   },
   {
-    name: "Stable Diffusion 3",
+    name: "Stable Diffusion 3.5",
     value: "sd3",
     params: (data: any) => {
       return sdCommonParams("sd3", data).filter((item) => {
         return !(
-          data.model === "sd3-large-turbo" && item.value == "negative_prompt"
+          data.model === "sd3.5-large-turbo" && item.value == "negative_prompt"
         );
       });
     },

@@ -349,11 +349,15 @@ Customize the default template used to initialize the User Input Preprocessing c
 
 ### `STABILITY_API_KEY` (optional)
 
-Stability API key.
+Comfy API key for Stability image generation. Create a key at https://platform.comfy.org/profile/api-keys and add credits to the same workspace.
 
 ### `STABILITY_URL` (optional)
 
-Customize Stability API url.
+Customize the Stability image API base URL. Defaults to `https://stability.comfy.org`. The existing `STABILITY_URL` setting and client custom endpoint setting remain available.
+
+Stability image endpoints leave `api.stability.ai` on December 10, 2026 ([notice](https://kb.stability.ai/knowledge-base/transitioning-stability-ai-image-3d-api-endpoints-to-comfyui), [migration reference](https://comfy.org/stability/)). Use a Comfy key with the default endpoint; Stability keys do not authenticate there. To use a legacy key before the deadline, explicitly set `STABILITY_URL=https://api.stability.ai`. Existing desktop or custom configurations may still store the old URL and need to be updated.
+
+Core, Ultra and SD3.5 generation are supported. For saved SD3 settings, select an SD3.5 model from the model version dropdown before generating. Comfy accepts `sd3.5-*` models on the SD3 route, with one image per request.
 
 ### `ENABLE_MCP` (optional)
 
